@@ -65,7 +65,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 <nav><div class="wrap">
   <a class="brand" href="#top">Moon Lab <small>Cell Engineering Lab</small></a>
   <div class="links scroll">
-    <a href="#top">홈</a><a href="#research">관심연구분야</a><a href="#platform">플랫폼</a><a href="#pi">연구책임자</a><a href="#projects">과제·성과</a><a href="#pubs">논문</a><a href="#members">구성원</a><a href="#join">모집</a><a href="#contact">연락처</a>
+    <a href="#top">홈</a><a href="#research">관심연구분야</a><a href="#platform">플랫폼</a><a href="#pi">연구책임자</a><a href="#projects">과제·성과</a><a href="#pubs">논문</a><a href="#members">구성원</a><a href="#activity">소식</a><a href="#join">모집</a><a href="#contact">연락처</a>
   </div>
 </div></nav>
 
@@ -102,6 +102,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
   <a href="#projects"><b>과제·성과</b><span>Projects &amp; Achievements</span></a>
   <a href="#pubs"><b>논문</b><span>Publications</span></a>
   <a href="#members"><b>구성원</b><span>Members</span></a>
+  <a href="#activity"><b>연구실 소식</b><span>Lab Board</span></a>
   <a href="#join"><b>모집</b><span>Join us</span></a>
 </div></header>
 
@@ -344,6 +345,38 @@ td.p{white-space:nowrap;font-size:15px}
 @media(max-width:760px){.join .wrap{grid-template-columns:1fr}}
 </style>
 
+<style>
+.act{background:var(--eo2)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:24px;align-items:start}
+.post{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pimgs{display:grid;gap:2px;background:var(--line)}
+.pimgs.n2{grid-template-columns:1fr 1fr}
+.pimgs.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.pimgs.n3 a:first-child{grid-row:1/3}
+.pimgs a{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.pimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.pimgs .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-weight:700;font-size:18px}
+.pb{padding:18px 20px 20px}
+.pm{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute)}
+.cat{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:#fbe3ec;color:#8a1540}
+.cat.award{background:#ffe8b0;color:#6b4a00}.cat.news{background:#dfe6ff;color:#1f3a8a}
+.cat.welcome{background:#e3f1e6;color:#1d5b2c}.cat.paper{background:#ede3ff;color:#4b2a91}
+.cat.conference{background:#dff3f7;color:#0d5566}.cat.free{background:#eceaf0;color:#3d3a4a}
+.post h3{font-family:"Noto Sans KR",sans-serif;font-size:18px;line-height:1.4;margin:8px 0}
+.post .body{margin:0;white-space:pre-wrap;font-size:15px}
+.post .lk{display:inline-block;margin-top:10px;font-size:14px}
+.post .by{font-size:13px;color:var(--mute);margin-top:12px}
+.soc{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.cms{list-style:none;padding:0;margin:10px 0 0;font-size:14.5px}
+.cms li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cby{font-weight:700;margin-right:4px;color:var(--ink)}
+.bempty{color:var(--mute);padding:26px 0}
+</style>
+<section class="band act" id="activity"><div class="wrap">
+  <h2>연구실 소식</h2><p class="en">Lab Board</p>
+  <p class="lead">새 식구 환영, 논문 게재와 수상 소식, 학회와 행사 사진을 모읍니다.</p>
+  <div class="bgrid" id="bList"></div>
+</div></section>
 <section class="band join" id="join"><div class="wrap">
   <div>
     <h2>함께 연구할 사람을 찾습니다</h2><p class="en">Join Us</p>
@@ -589,6 +622,34 @@ function render(){
 }
 list.addEventListener('click',e=>{const b=e.target.closest('[data-era]');if(b){era=b.dataset.era;render()}});
 render();
+}
+</script>
+<script>
+{
+const BOARD = [];
+const CATS={welcome:'🎉 환영해요',paper:'📄 논문 축하',conference:'🎤 학회·발표',award:'🏆 수상',activity:'📷 활동 사진',news:'📢 연구실 소식',free:'💬 자유게시'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=u=>/^https:\/\/\S+$/i.test(String(u||'').trim());
+const list=document.getElementById('bList');
+if(!BOARD.length){
+  list.innerHTML='<div class="bempty">준비 중입니다. 연구실 소식을 곧 올리겠습니다.</div>';
+}else{
+  list.innerHTML=BOARD.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(p=>{
+    const ph=(p.photos||[]), n=ph.length;
+    const imgs=n?`<div class="pimgs n${Math.min(n,3)}">${ph.slice(0,3).map((s,i)=>`<a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" alt="${esc(p.title)} 사진 ${i+1}" loading="lazy">${i===2&&n>3?`<span class="more">+${n-3}</span>`:''}</a>`).join('')}</div>`:'';
+    const cat=CATS[p.cat]?p.cat:'free';
+    const cm=(p.comments||[]);
+    return `<article class="post">${imgs}<div class="pb">
+      <div class="pm"><span class="cat ${cat}">${CATS[cat]}</span><time>${esc(p.date)}</time></div>
+      <h3>${esc(p.title)}</h3>
+      ${p.body?`<p class="body">${esc(p.body)}</p>`:''}
+      ${ok(p.link)?`<a class="lk" href="${esc(p.link)}" target="_blank" rel="noopener">관련 링크 ↗</a>`:''}
+      ${p.author?`<div class="by">작성: ${esc(p.author)}</div>`:''}
+      ${(p.cheers||cm.length)?`<div class="soc">${p.cheers?`<span>👏 축하·응원 ${p.cheers}</span>`:''}${cm.length?`<span>💬 댓글 ${cm.length}</span>`:''}</div>`:''}
+      ${cm.length?`<ul class="cms">${cm.map(c=>`<li><span class="cby">${esc(c.by)}</span> ${esc(c.body)}</li>`).join('')}</ul>`:''}
+    </div></article>`;
+  }).join('');
+}
 }
 </script>
 </body>
