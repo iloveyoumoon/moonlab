@@ -609,7 +609,9 @@ render();
 </script>
 <script>
 {
-const BOARD = [];
+const BOARD = [
+  {date:"2026-12-12", cat:"welcome", title:"Moon Lab homepage Open~", body:"Congratulation ~~", link:"", photos:[], cheers:0, comments:[]}
+];
 const CATS={welcome:'🎉 환영해요',paper:'📄 논문 축하',conference:'🎤 학회·발표',award:'🏆 수상',activity:'📷 활동 사진',news:'📢 연구실 소식',free:'💬 자유게시'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=u=>/^https:\/\/\S+$/i.test(String(u||'').trim());
