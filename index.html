@@ -469,7 +469,7 @@ const mem=[
  ["img/member-yerkin.jpg","Dunbayev Yerkin","Ph.D.","박사후연구원"],
  ["img/member-dajin.jpg","정다진","석·박사 통합과정","대학원생"]
 ];
-const SURL=[null,'https://scholar.google.com/citations?hl=en&user=B6KuqWEAAAAJ'];const SCH=[null,'Nhu Thi Quynh Mai',null,'Yerkin Dunbayev','정다진'];
+const SURL=[null,'https://scholar.google.com/citations?hl=en&user=B6KuqWEAAAAJ','https://scholar.google.com/citations?user=vUkCf7IAAAAJ&hl=en'];const SCH=[null,'Nhu Thi Quynh Mai',null,'Yerkin Dunbayev','정다진'];
 document.getElementById('mg').innerHTML=mem.map(([src,n,e,r],i)=>{const q=i<SCH.length?SCH[i]:n,ext=!!(SURL[i]||q),u=SURL[i]||(q?'https://scholar.google.com/citations?view_op=search_authors&mauthors='+encodeURIComponent(q):'#pubs'),tg=ext?' target="_blank" rel="noopener"':'';return `<div class="m"><a class="ph" href="${u}"${tg} aria-label="${n}의 논문 보기"><img src="${src}" alt=""><span class="gsb">${ext?'Google Scholar ↗':'논문 목록'}</span></a><b>${n}</b><span>${e}</span><br><span class="r">${r}</span><br><a class="gs" href="${u}"${tg}>${ext?'논문 검색 ↗':'논문 목록 보기'}</a></div>`}).join('');
 
 // 피부 오가노이드 단면: 진피 코어, 층상 표피, 모낭 싹
