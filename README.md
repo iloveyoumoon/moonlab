@@ -23,8 +23,8 @@
 
 ## 주소가 정해진 뒤 할 일
 
-`index.html` 위쪽에 `USERNAME.github.io/moonlab` 으로 적힌 줄이 4개 있습니다.
-이 부분을 실제 주소로 바꿔야 카카오톡·메일로 링크를 보낼 때 미리보기 그림이 나옵니다.
+`index.html` 위쪽에 주소는 `https://iloveyoumoon.github.io/moonlab/` 로 이미 설정되어 있습니다.
+나중에 도메인을 바꾸면 이 줄들도 함께 수정해야 합니다.
 
 ## 내용 수정
 
