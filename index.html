@@ -78,7 +78,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .tags span{border:1px solid #6b5fb0;border-radius:99px;padding:6px 14px;font-size:14px;color:#efeaff}
 .pic{aspect-ratio:1/1;max-height:560px;width:100%}
-.pic svg{width:100%;height:100%;display:block}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;border-radius:14px}
 .cap{font-size:13px;color:#b9b0de;margin-top:6px;text-align:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{max-width:420px;margin:0 auto}}
 </style>
@@ -91,8 +91,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
     <div class="tags"><span>피부·뇌 오가노이드</span><span>교모세포종 약물 내성</span><span>circRNA</span><span>슈퍼인핸서·3D 유전체</span><span>hiPSC</span></div>
   </div>
   <div>
-    <div class="pic" id="org" role="img" aria-label="피부 오가노이드 단면 일러스트: 바깥의 층상 표피, 안쪽 진피 코어, 바깥으로 자라나는 모낭 싹"></div>
-    <div class="cap">피부 오가노이드 단면 (일러스트)</div>
+    <div class="pic"><img src="img/hero-organoid.jpg" alt="연구실에서 촬영한 오가노이드 단면 면역형광 이미지"></div>
+    <div class="cap">오가노이드 단면 (면역형광 염색)</div>
   </div>
 </div>
 <div class="wrap qnav" id="qnav" aria-label="페이지 바로가기">
@@ -472,24 +472,6 @@ const mem=[
 const SURL=[null,'https://scholar.google.com/citations?hl=en&user=B6KuqWEAAAAJ','https://scholar.google.com/citations?user=vUkCf7IAAAAJ&hl=en'];const SCH=[null,'Nhu Thi Quynh Mai',null,'Yerkin Dunbayev','정다진'];
 document.getElementById('mg').innerHTML=mem.map(([src,n,e,r],i)=>{const q=i<SCH.length?SCH[i]:n,ext=!!(SURL[i]||q),u=SURL[i]||(q?'https://scholar.google.com/citations?view_op=search_authors&mauthors='+encodeURIComponent(q):'#pubs'),tg=ext?' target="_blank" rel="noopener"':'';return `<div class="m"><a class="ph" href="${u}"${tg} aria-label="${n}의 논문 보기"><img src="${src}" alt=""><span class="gsb">${ext?'Google Scholar ↗':'논문 목록'}</span></a><b>${n}</b><span>${e}</span><br><span class="r">${r}</span><br><a class="gs" href="${u}"${tg}>${ext?'논문 검색 ↗':'논문 목록 보기'}</a></div>`}).join('');
 
-// 피부 오가노이드 단면: 진피 코어, 층상 표피, 모낭 싹
-const cx=250,cy=250;let s='';
-s+=`<defs><radialGradient id="core" cx=".45" cy=".42"><stop offset="0" stop-color="#f7b9cf"/><stop offset="1" stop-color="#d9739a"/></radialGradient><radialGradient id="nuc" cx=".35" cy=".35"><stop offset="0" stop-color="#7d6fd6"/><stop offset="1" stop-color="#3a2b8f"/></radialGradient></defs>`;
-s+=`<circle cx="${cx}" cy="${cy+10}" r="190" fill="#1a1440" opacity=".5"/>`;
-const bud=[[-60,1],[40,.85],[150,1.1],[230,.8]];
-for(const [a,k] of bud){const r=a*Math.PI/180,x=cx+Math.cos(r)*205,y=cy+Math.sin(r)*205;
- s+=`<ellipse cx="${x}" cy="${y}" rx="${26*k}" ry="${44*k}" transform="rotate(${a+90} ${x} ${y})" fill="#e58bad" stroke="#5b4bb7" stroke-width="2"/>`;
- for(let i=0;i<5;i++){const t=(i-2)*9*k;s+=`<circle cx="${x+Math.cos(r)*t*.2}" cy="${y+Math.sin(r)*t*.2}" r="5" fill="url(#nuc)" transform="rotate(${a+90} ${x} ${y}) translate(${t*.9} ${(i%2)*8-4})"/>`}}
-s+=`<circle cx="${cx}" cy="${cy}" r="182" fill="#f1a3c0" stroke="#4a3aa8" stroke-width="3"/>`;
-for(let L=0;L<4;L++){const R=172-L*15,n=Math.round(R/4.2);
- for(let i=0;i<n;i++){const a=(i+(L%2)*.5)/n*2*Math.PI,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,w=L===0?4.5:6;
-  s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w}" ry="${L===0?2.6:5}" transform="rotate(${(a*180/Math.PI+90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${L===0?'#b66b9a':'url(#nuc)'}" opacity="${1-L*.12}"/>`}}
-s+=`<circle cx="${cx}" cy="${cy}" r="112" fill="url(#core)"/>`;
-let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-for(let i=0;i<38;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*96,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;
- s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="2.6" transform="rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#4b3aa0" opacity=".75"/>`}
-s+=`<circle cx="${cx-60}" cy="${cy-70}" r="60" fill="#fff" opacity=".08"/>`;
-document.getElementById('org').innerHTML=`<svg viewBox="0 0 500 500" aria-hidden="true">${s}</svg>`;
 }
 </script>
 <style>
